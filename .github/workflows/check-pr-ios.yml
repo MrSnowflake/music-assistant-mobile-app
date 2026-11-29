@@ -97,6 +97,12 @@ jobs:
         if: ${{ !startsWith(github.head_ref, 'chore/bump-ios-build-') && !startsWith(github.head_ref, 'chore/bump-sendspin-v') }}
         run: ./gradlew iosSimulatorArm64Test
 
+      # :watchShared targets watchOS, not iOS, so iosSimulatorArm64Test does not reach it.
+      # This runs its Kotlin/Native suite (MaSession, MaRepository, models) on the watch target.
+      - name: Run watchOS Kotlin/Native tests
+        if: ${{ !startsWith(github.head_ref, 'chore/bump-ios-build-') && !startsWith(github.head_ref, 'chore/bump-sendspin-v') }}
+        run: ./gradlew :watchShared:watchosSimulatorArm64Test
+
       # The sendspin-kmp ABI dump comes from the iOS klibs, which need macOS.
       - name: Check the sendspin-kmp public API
         if: ${{ !startsWith(github.head_ref, 'chore/bump-ios-build-') && !startsWith(github.head_ref, 'chore/bump-sendspin-v') }}
@@ -118,6 +124,22 @@ jobs:
             -scheme iosApp \
             -configuration Debug \
             -destination 'generic/platform=iOS Simulator' \
+            CODE_SIGNING_ALLOWED=NO \
+            CODE_SIGNING_REQUIRED=NO \
+            CODE_SIGNING_IDENTITY='' \
+            build
+
+      # The watchOS app is a separate Xcode project. Its build phase runs
+      # ./gradlew :watchShared:embedAndSignAppleFrameworkForXcode, so this compiles the
+      # MaWatchKit framework and the Swift against the real watchOS SDK. No WebRTC, no signing.
+      - name: Build watch app (no signing, watchOS simulator target)
+        if: ${{ !startsWith(github.head_ref, 'chore/bump-ios-build-') && !startsWith(github.head_ref, 'chore/bump-sendspin-v') }}
+        run: |
+          xcodebuild \
+            -project watchApp/watchApp.xcodeproj \
+            -scheme watchApp \
+            -configuration Debug \
+            -destination 'generic/platform=watchOS Simulator' \
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             CODE_SIGNING_IDENTITY='' \

@@ -36,4 +36,12 @@ include(":shared-icons")
 include(":nav")
 include(":ui-utils")
 
+// The phone-to-watch wire format. Pure Kotlin, used by :composeApp and mirrored by the
+// watchOS app's `PhoneConfigReceiver.swift`, so the two sides cannot drift.
+include(":watch-contract")
+
 include(":sendspin-kmp")
+
+// The watchOS client: `:watchShared` is its Kotlin Multiplatform half, linked into
+// `watchApp/watchApp.xcodeproj` as the `MaWatchKit` framework.
+include(":watchShared")

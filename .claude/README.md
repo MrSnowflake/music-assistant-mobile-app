@@ -24,6 +24,7 @@ in every session.
 | [ios_audio_pipeline.md](ios_audio_pipeline.md) | Audio output of the local player on iOS |
 | [volume-control.md](volume-control.md) | Media session volume, volume keys for a remote player |
 | [carplay.md](carplay.md) | CarPlay templates and Siri media intents |
+| [watch-app.md](watch-app.md) | watchOS app: the `MaWatchKit` framework, the SwiftUI screens, the phone link |
 | [feature-parity-report.md](feature-parity-report.md) | Feature comparison with the web frontend (server 2.10 and 2.11) |
 | [party-guest-investigation.md](party-guest-investigation.md) | Investigation of the Party plugin guest side |
 

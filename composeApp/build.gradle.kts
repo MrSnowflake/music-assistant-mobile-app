@@ -99,6 +99,7 @@ kotlin {
             implementation(project(":sendspin-kmp"))
             implementation(project(":nav"))
             implementation(project(":ui-utils"))
+            implementation(project(":watch-contract"))
 
             implementation(libs.compose.runtime)
             implementation(libs.compose.foundation)

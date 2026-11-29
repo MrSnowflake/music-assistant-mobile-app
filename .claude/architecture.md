@@ -432,6 +432,14 @@ actual class PlatformFeature {
   again the hints that the client lost. The queue DJ menu (`QueueDjViewModel`) and the stations
   screen show their cache and use only these changes. A show on a queue does not lock the queue DJ.
 
+- **Watch link**: the watch has no sign-in. `WatchConfigPublisher` (`watchlink/`) sends the address and
+  the token of the phone session to the paired watch: on each authenticated session, and `SignedOut` on a
+  logout or a rejected token. Other session states send nothing, so a reconnect keeps the watch configured.
+  A WebRTC session sends `RemoteOnly`, because the watch cannot speak WebRTC. `WatchLink` is the
+  WatchConnectivity application context on iOS (`WatchConnectivityLink`); a platform without a link gets a
+  no-op (`SharedModule` falls back to `WatchLink {}`). `WatchLinkContract` is the wire format, and
+  `PhoneConfigReceiver.swift` repeats its keys. The watch shares the phone token. See `.claude/watch-app.md`.
+
 ## Session Lifecycle
 
 - `api/SessionMachine.kt` holds the connection lifecycle of the MA session. `transition` is a pure

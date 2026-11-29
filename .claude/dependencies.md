@@ -31,6 +31,12 @@
 - **cryptography-kotlin** (0.6.0) - Crypto primitives (JDK provider on Android, CryptoKit on iOS)
 - **BouncyCastle** (`bcprov-jdk18on` 1.85.2, `sendspin-kmp`) - X25519 and ChaCha20-Poly1305 on Android
 
+## watchOS (`watchShared` + `watchApp`)
+`watchShared` holds the watch MA client data layer in `commonMain`, consumed by the watchOS app as the `MaWatchKit` framework. The watchOS presentation stays in `watchosMain`, and the shared data layer is unit-tested on the watchOS simulator.
+- **WatchConnectivity** (system framework) - The iPhone app (`composeApp` iosMain, `WatchConnectivityLink`) sends the server and the token as the application context, and `PhoneConfigReceiver.swift` reads it. The static `ComposeApp` framework autolinks it.
+- **Ktor engine** - `createWebSocketClient()` uses Darwin (`NSURLSession`) in `watchosMain`. The WebSocket transport sits behind the internal `WsTransport` seam, which the shared tests script without a socket.
+- No UI library. The watch app is SwiftUI against the `MaWatchKit` framework, and nothing else. The album reaches the screen as the blurred cover behind it rather than as a generated colour scheme, so nothing is quantized or scored.
+
 ## Utilities
 - **Kermit** - Multiplatform logging
 - **QRose encoder** (`qrose-encoder-matrix` 1.3.1) - Makes the QR bit matrix of the party invite. It has no Compose dependency. `QrCode` draws the matrix.

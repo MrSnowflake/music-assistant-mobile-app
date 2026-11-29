@@ -11,6 +11,8 @@
 | `nav` | Helpers on top of Navigation3 |
 | `ui-utils` | Compose UI helpers, for example `DeviceChrome` |
 | `sendspin-kmp` | Sendspin player library, published to GitHub Packages. Run its tests with `./gradlew :sendspin-kmp:testAndroidHostTest`. See `sendspin-kmp/README.md`. |
+| `watch-contract` | The phone-to-watch wire format (`WatchLinkContract`). Pure Kotlin, no Compose/Koin; used by `composeApp` and mirrored by the watchOS app's `PhoneConfigReceiver.swift` so the two sides cannot drift. |
+| `watchShared` | The watch MA client data layer (`MaSession`, `MaRepository`, DTOs, models), consumed by the watchOS app as the `MaWatchKit` framework and unit-tested on the watchOS simulator. Also holds the watchOS presentation (`WatchPlayerController`) in `watchosMain`. No Compose/Koin. |
 
 ## Source Sets
 
