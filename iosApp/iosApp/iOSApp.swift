@@ -315,6 +315,13 @@ struct iOSApp: App {
         // is .notDetermined; subsequent calls return the cached value
         // immediately. Requires NSSiriUsageDescription in Info.plist
         // (already present) — without it, this call would crash.
+        // A dev build under a free/personal team is signed without the Siri entitlement, and
+        // INPreferences throws at launch without it. Such builds define MA_NO_SIRI (via
+        // OTHER_SWIFT_FLAGS in Local.xcconfig); the official signed build keeps Siri.
+        #if MA_NO_SIRI
+        os_log("Built with MA_NO_SIRI; skipping Siri authorization request",
+               log: siriLog, type: .info)
+        #else
         INPreferences.requestSiriAuthorization { status in
             let statusString: String
             switch status {
@@ -327,6 +334,7 @@ struct iOSApp: App {
             os_log("Siri authorization status: %{public}@",
                    log: siriLog, type: .info, statusString)
         }
+        #endif
     }
 
     var body: some Scene {
